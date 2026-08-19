@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clon simple de Instagram: feed, historias y publicaciones.">
+  <title>Instagram - Feed</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="https://www.instagram.com/static/images/ico/favicon-200.png/ab6eff595bb1.png" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Navegación compartida -->
+  <header class="header-nav">
+    <div class="logo">Instagram</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a class="active" href="./index.html">Feed</a></li>
+        <li><a href="./explorar.html">Explorar</a></li>
+        <li><a href="./contacto.html">Login/Registro</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="main">
+    <!-- Barra de Historias -->
+<section class="stories-container">
+  <!-- Historia 1 (Clickable) -->
+  <div class="story">
+    <a href="#ver-historia-1">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPJJWNIkSPnoQdS8ydA7M0HmdbEkc1zAG1LR2_A4iOHw&s=10" alt="daniel">
+    </a>
+    <span>daniel</span>
+  </div>
+
+  <div class="story">
+    <a href="#ver-historia-2">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVkTMQC1wtKVj9of77ybvjY5MbB547crhIJW_OCCzhinspM4VN-dZl8TgO&s=10" alt="ferreira">
+    </a>
+    <span>ferreira</span>
+  </div>
+</section>
+<div class="story">
+        <a href="#ver-historia-david">
+          <img src="https://i1.sndcdn.com/artworks-qYpgeVkDhxn433vo-6YxTEQ-t1080x1080.jpg" alt="david">
+        </a>
+        <span>david</span>
+      </div>
+
+<!-- ==========================================
+     VENTANAS MODALES PARA VER LAS HISTORIAS 
+   ========================================== -->
+
+<!-- Historia de Carlos -->
+<div id="ver-historia-1" class="story-modal">
+  <div class="story-content" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcAjjpHl5EnOPJJJ76saum7hYN7RFEx6irDn6j9XN_VcJDrLii4NfOIRo&s=10');">
+    <div class="story-user-header">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPJJWNIkSPnoQdS8ydA7M0HmdbEkc1zAG1LR2_A4iOHw&s=10" style="width:30px; height:30px; border-radius:50%;">
+      <span>daniel</span>
+    </div>
+    <!-- Botón X para cerrar (Vuelve a #) -->
+    <a href="#" class="close-story">&times;</a>
+  </div>
+</div>
+
+<!-- Historia de Ana -->
+<div id="ver-historia-2" class="story-modal">
+  <div class="story-content" style="background-image: url('data:image/jpeg;base64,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');">
+    <div class="story-user-header">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVkTMQC1wtKVj9of77ybvjY5MbB547crhIJW_OCCzhinspM4VN-dZl8TgO&s=10" style="width:30px; height:30px; border-radius:50%;">
+      <span>ferreira</span>
+    </div>
+    <a href="#" class="close-story">&times;</a>
+  </div>
+</div>
+
+<!-- Historia de David (Con Video) -->
+  <div id="ver-historia-david" class="story-modal">
+    <div class="story-content" style="background: #000; position: relative;">
+      
+      <!-- Video de la historia -->
+      <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
+        <source src="./img/mi video.mp4" type="video/mp4">
+        Tu navegador no soporta videos HTML5.
+      </video>
+
+      <!-- Usuario sobre el video -->
+      <div class="story-user-header">
+        <img src="https://i1.sndcdn.com/artworks-qYpgeVkDhxn433vo-6YxTEQ-t1080x1080.jpg" style="width:30px; height:30px; border-radius:50%; object-fit:cover;">
+        <span>david</span>
+      </div>
+
+      <!-- Botón para cerrar -->
+      <a href="#" class="close-story">&times;</a>
+    </div>
+  </div>
+
+
+    <!-- Publicaciones del Feed -->
+    <article class="post">
+      <div class="post-header">
+        <img src="https://e.plataformaintegra.net/cavirey/img/fotos/mat/8537_139_10.jpeg" alt="Perfil">
+        <span>omar</span>
+      </div>
+      <img class="post-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1wuw0DEfy4DriJKNVO6KJIW_lCVp_osD7MxmVe7DOSA&s=10" alt="Publicación">
+      <div class="post-body">
+        <div class="post-actions">
+          <button class="icon-btn" aria-label="Me gusta">❤️</button>
+          <button class="icon-btn" aria-label="Comentar">💬</button>
+          <button class="icon-btn" aria-label="Compartir">✈️</button>
+        </div>
+        <div class="post-likes">Les gusta a 167 personas</div>
+        <div class="post-caption">
+          <strong>omar</strong> mi novia 😍🥰 #love #mivida
+        </div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-header">
+        <img src="https://i.ebayimg.com/images/g/PLIAAOSwj85YNRAV/s-l1200.jpg" alt="Perfil">
+        <span>ferreira</span>
+      </div>
+      <img class="post-img" src="https://media.istockphoto.com/id/1094690066/id/foto/manusia-dan-burung-toucan-domestiknya.jpg?s=170667a&w=0&k=20&c=4RJncQW64o7-6tgTojnw5FUpFrg8gln9Mh7m7434Um0=" alt="Publicación">
+      <div class="post-body">
+        <div class="post-actions">
+          <button class="icon-btn" aria-label="Me gusta">❤️</button>
+          <button class="icon-btn" aria-label="Comentar">💬</button>
+          <button class="icon-btn" aria-label="Compartir">✈️</button>
+        </div>
+        <div class="post-likes">Les gusta a 167 personas</div>
+        <div class="post-caption">
+          <strong>ferreira</strong> NUEVA MASCOTA #animales #fyp #camilalatucan
+        </div>
+      </div>
+    </article>
+    <article class="post">
+      <div class="post-header">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzaKZpv_viwShq_e5svK8XpQkb2xkvZC2zXug-o8at6u0qYrgU3gEQbkM_&s=10" alt="Perfil">
+        <span>daniel</span>
+      </div>
+      <img class="post-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv4BG7DtZ0Vj5wrGljKgHnMkui8aVzo2SM22QZlMxRVw&s=10" alt="Publicación">
+      <div class="post-body">
+        <div class="post-actions">
+          <button class="icon-btn" aria-label="Me gusta">❤️</button>
+          <button class="icon-btn" aria-label="Comentar">💬</button>
+          <button class="icon-btn" aria-label="Compartir">✈️</button>
+        </div>
+        <div class="post-likes">Les gusta a 167 personas</div>
+        <div class="post-caption">
+          <strong>daniel</strong> como te quiero mi PEZ #Pirana #honey
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // Debug: log visibility info for each post
+    (function(){
+      const posts = document.querySelectorAll('.post');
+      console.group('DEBUG: .post elements');
+      console.log('Total .post found:', posts.length);
+      posts.forEach((p, i) => {
+        const cs = getComputedStyle(p);
+        const rect = p.getBoundingClientRect();
+        console.log('post', i+1, {
+          display: cs.display,
+          visibility: cs.visibility,
+          opacity: cs.opacity,
+          height: cs.height,
+          offsetHeight: p.offsetHeight,
+          clientHeight: p.clientHeight,
+          top: rect.top,
+          bottom: rect.bottom,
+          zIndex: cs.zIndex,
+          transform: cs.transform,
+          htmlSnippet: p.outerHTML.substring(0,200)
+        });
+        if (p.offsetHeight === 0) console.warn('Post', i+1, 'has offsetHeight 0');
+      });
+      console.groupEnd();
+    })();
+    // Debug: check which element is on top at center of first post
+    (function(){
+      const first = document.querySelector('.post');
+      if(!first) return console.warn('No .post found for overlay check');
+      const r = first.getBoundingClientRect();
+      const cx = Math.round((r.left + r.right) / 2);
+      const cy = Math.round((r.top + r.bottom) / 2);
+      const el = document.elementFromPoint(cx, cy);
+      console.group('DEBUG: overlay check');
+      console.log('center coords', {cx, cy});
+      console.log('element at point:', el, 'outerHTML snippet:', el ? (el.outerHTML||'').substring(0,200) : null);
+      console.groupEnd();
+    })();
+    // Extended debug: elements stack over several points of the first post and image load info
+    (function(){
+      const first = document.querySelector('.post');
+      if(!first) return;
+      const main = document.querySelector('main');
+      if(main){
+        const mr = main.getBoundingClientRect();
+        const csMain = getComputedStyle(main);
+        console.group('DEBUG: main rect and styles');
+        console.log('main rect', {left: mr.left, right: mr.right, width: mr.width});
+        console.log('main computed', {display: csMain.display, gridTemplateColumns: csMain.gridTemplateColumns});
+        console.groupEnd();
+      }
+      const rect = first.getBoundingClientRect();
+      console.log('first post rect', {left: rect.left, right: rect.right, width: rect.width, top: rect.top, bottom: rect.bottom});
+      const points = [
+        {name:'center', x: Math.round((rect.left+rect.right)/2), y: Math.round((rect.top+rect.bottom)/2)},
+        {name:'top', x: Math.round((rect.left+rect.right)/2), y: Math.round(rect.top+6)},
+        {name:'bottom', x: Math.round((rect.left+rect.right)/2), y: Math.round(rect.bottom-6)}
+      ];
+      console.group('DEBUG: elementsFromPoint over first post');
+      points.forEach(p => {
+        try{
+          const els = document.elementsFromPoint(p.x, p.y);
+          console.log(p.name, {coords:p, stack: els.slice(0,8).map(e => ({tag:e.tagName, cls:e.className, id:e.id, snippet:(e.outerHTML||'').substring(0,120)}))});
+        }catch(e){ console.error('elementsFromPoint failed', e); }
+      });
+      const img = first.querySelector('.post-img');
+      if(img){
+        console.group('DEBUG: first post image');
+        console.log('src', img.src);
+        console.log('naturalWidth/Height', img.naturalWidth, img.naturalHeight);
+        console.log('clientWidth/Height', img.clientWidth, img.clientHeight);
+        const csImg = getComputedStyle(img);
+        console.log('computed object-fit', csImg.objectFit);
+        console.log('computed display/width/height/max-*', {display: csImg.display, width: csImg.width, height: csImg.height, maxWidth: csImg.maxWidth, maxHeight: csImg.maxHeight});
+        const parent = img.parentElement;
+        if(parent){
+          const csPar = getComputedStyle(parent);
+          console.log('parent computed', {tag: parent.tagName, display: csPar.display, width: csPar.width, height: csPar.height, overflow: csPar.overflow, position: csPar.position});
+        }
+        console.groupEnd();
+      } else console.warn('No .post-img in first post');
+      console.groupEnd();
+    })();
+  </script>
+
+</body>
+</html>

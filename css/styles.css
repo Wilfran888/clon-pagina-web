@@ -1,0 +1,312 @@
+/* ==========================================
+   RESET Y ESTILOS GLOBALES (Mobile-First)
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root{
+  --bg: #0b0b0d;
+  --card: #0f1113;
+  --muted: #94a3b8;
+  --text: #e6eef6;
+  --accent-start: #f58529;
+  --accent-mid: #dd2a7b;
+  --accent-end: #8134af;
+  --glass: rgba(255,255,255,0.02);
+  --glass-2: rgba(255,255,255,0.01);
+  --shadow: 0 18px 44px rgba(2,6,23,0.6);
+  --trans: 240ms cubic-bezier(.2,.8,.2,1);
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(800px 500px at 10% 5%, rgba(130,60,200,0.06), transparent 6%), var(--bg);
+  color: var(--text);
+  padding-bottom: 60px; /* espacio para barras móviles */
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Skip link (accesibilidad) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  background: linear-gradient(90deg,var(--accent-mid),var(--accent-end));
+  color: #fff;
+  border-radius: 8px;
+  z-index: 200;
+  box-shadow: var(--shadow);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================
+   NAVEGACIÓN / HEADER (Móvil)
+   ========================================== */
+.header-nav {
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 120;
+}
+
+.logo {
+  font-family: 'Grand Hotel', cursive, sans-serif;
+  font-size: 1.9rem;
+  color: var(--text);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 14px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: color var(--trans), background var(--trans), transform var(--trans);
+}
+.nav-links a:hover{ color: #fff; transform: translateY(-2px); background: rgba(255,255,255,0.02);} 
+.nav-links a.active{ color: #fff; background: rgba(255,255,255,0.02);} 
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+main {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ==========================================
+   HISTORIAS (STORIES)
+   ========================================== */
+.stories-container {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 14px;
+  padding: 14px 12px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.6);
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.78rem;
+  position: relative;
+  min-width: 80px;
+}
+
+.story::before{
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: conic-gradient(from 120deg, var(--accent-start), var(--accent-mid), var(--accent-end), #ffb199);
+  z-index: 0;
+}
+
+.story img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--card);
+  position: relative;
+  z-index: 2;
+  transition: transform var(--trans), box-shadow var(--trans);
+}
+.story:hover img{ transform: scale(1.06); box-shadow: 0 10px 30px rgba(0,0,0,0.6);} 
+
+/* ==========================================
+   PUBLICACIONES (FEED)
+   ========================================== */
+.post {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 14px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: var(--shadow);
+  transition: transform var(--trans), box-shadow var(--trans);
+}
+.post:hover{ transform: translateY(-6px); box-shadow: 0 30px 60px rgba(2,6,23,0.7);} 
+
+/* Safety: ensure posts are visible if any rule elsewhere hides them accidentally */
+.post {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.post-header img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--card);
+}
+
+.post-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  max-height: 720px;
+  transition: transform 420ms ease;
+}
+.post-img:hover{ transform: scale(1.01);} 
+
+.post-body { padding: 12px 14px 16px 14px; }
+
+.post-actions { display:flex; gap:12px; margin-bottom:10px; font-size:1.2rem; align-items:center; }
+
+.icon-btn {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  border: 1px solid rgba(255,255,255,0.03);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease, background var(--trans);
+}
+.icon-btn:hover{ transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,0.6); background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); }
+.icon-btn:active{ transform: scale(0.94); }
+
+@keyframes like-pop { 0%{ transform: scale(.9);} 50%{ transform: scale(1.18);} 100%{ transform: scale(1);} }
+.icon-btn.like:active{ animation: like-pop 320ms cubic-bezier(.2,.8,.2,1); }
+
+.post-likes { font-weight:600; font-size:0.92rem; margin-bottom:6px; color:#eaf4ff; }
+.post-caption { font-size:0.95rem; color:var(--text); }
+
+/* Mejora visual del formulario (contacto) */
+.form-card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); padding:22px; border-radius:12px; box-shadow:0 18px 44px rgba(2,6,23,0.6); }
+
+.form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:var(--text); padding:10px; border-radius:6px; }
+.btn-submit{ background: linear-gradient(90deg,var(--accent-mid),var(--accent-end)); border:none; color:white; padding:10px; border-radius:8px; cursor:pointer; box-shadow:0 12px 30px rgba(130,60,200,0.18); }
+
+@media (min-width: 768px) {
+  main { max-width: 960px; margin-top: 18px; }
+  body { padding-bottom: 0; }
+  .stories-container { padding:18px; gap:18px; }
+  .explore-grid img { height: 180px; }
+}
+
+@media (min-width: 1100px){
+  main { max-width:1100px; display:grid; grid-template-columns: 700px 1fr; gap:28px; align-items:start; }
+}
+@media (min-width: 768px) {
+  main { max-width: 960px; margin-top: 18px; }
+  body { padding-bottom: 0; }
+  .stories-container { padding:18px; gap:18px; }
+  .explore-grid img { height: 180px; }
+}
+/* ==========================================
+   VISOR DE HISTORIAS (MODAL EN CSS)
+   ========================================== */
+.story-modal {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cuando la URL activa el modal (#ver-historia-1) se muestra */
+.story-modal:target {
+  display: flex;
+}
+
+.story-content {
+  position: relative;
+  max-width: 360px;
+  width: 90%;
+  height: 80vh;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.close-story {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-decoration: none;
+  background: rgba(0,0,0,0.4);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-user-header {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}

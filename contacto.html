@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacto, inicio de sesión y soporte en el clon de Instagram.">
+  <title>Instagram - Iniciar Sesión / Soporte</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="https://www.instagram.com/static/images/ico/favicon-200.png/ab6eff595bb1.png" />
+  <style>
+    .form-card {
+      background: #ffffff;
+      border: 1px solid #dbdbdb;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px;
+      border: 1px solid #dbdbdb;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+    .btn-submit {
+      background-color: #0095f6;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="header-nav">
+    <div class="logo">Instagram</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="./index.html">Feed</a></li>
+        <li><a href="./explorar.html">Explorar</a></li>
+        <li><a class="active" href="./contacto.html">Login/Registro</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-card" id="main">
+      <h2 style="text-align: center; margin-bottom: 15px;">Contacto y Registro</h2>
+      
+      <form action="#">
+        <div class="form-group">
+          <label for="nombre">Nombre de usuario o Correo:</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="username" placeholder="Ej: usuario@instagram.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña:</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        </div>
+
+        <div class="form-group">
+          <label for="motivo">Motivo de contacto:</label>
+          <select id="motivo" name="motivo" required>
+            <option value="">Selecciona una opción</option>
+            <option value="soporte">Soporte Técnico</option>
+            <option value="comentario">Sugerencia / Comentario</option>
+            <option value="reporte">Reportar un problema</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje:</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar Datos</button>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>
